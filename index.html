@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StorytellerZ Wrestling – Fight Night</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/logo.png" alt="StorytellerZ" class="logo" />
+        <div>
+          <p class="kicker">StorytellerZ Wrestling</p>
+          <h1>Fight Night Control</h1>
+        </div>
+      </div>
+      <nav>
+        <a href="#start">Start</a>
+        <a href="#matchcard">Matchcard</a>
+        <a href="#roster">Roster</a>
+        <a href="#titel">Titel</a>
+        <a href="#news">News</a>
+        <a href="#stats">Stats</a>
+        <a href="#admin">Admin</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="start" class="panel hero">
+        <h2>Nächstes Event: Fight Night #01</h2>
+        <p>Freitag, 29. Mai 2026 · 20:00 UTC · Twitch Live</p>
+        <a class="button" href="#admin">Event bearbeiten</a>
+      </section>
+
+      <section id="matchcard" class="panel">
+        <h2>Matchcard</h2>
+        <div class="cards" id="match-list"></div>
+      </section>
+
+      <section id="roster" class="panel">
+        <h2>Roster (Beispielansicht)</h2>
+        <div class="cards" id="roster-list"></div>
+      </section>
+
+      <section id="titel" class="panel">
+        <h2>Titelübersicht</h2>
+        <div class="cards" id="title-list"></div>
+      </section>
+
+      <section id="news" class="panel">
+        <h2>News & Storylines</h2>
+        <article class="news-item">
+          <h3>Project Fairy setzen Zeichen</h3>
+          <p>Die Women’s Tag Champions schicken eine klare Botschaft an alle neuen Teams im Roster.</p>
+        </article>
+      </section>
+
+      <section id="stats" class="panel">
+        <h2>Stats (Prototyp)</h2>
+        <div class="cards stats">
+          <div class="card"><strong>Gesamtmatches</strong><span>124</span></div>
+          <div class="card"><strong>Titelwechsel</strong><span>11</span></div>
+          <div class="card"><strong>Aktive Teams</strong><span>7</span></div>
+          <div class="card"><strong>Meiste Siege</strong><span>LTAhiran (22)</span></div>
+        </div>
+      </section>
+
+      <section id="admin" class="panel">
+        <h2>Admin (Mockup)</h2>
+        <form class="admin-form" onsubmit="event.preventDefault(); previewCard();">
+          <label>Event Name <input id="eventName" value="Fight Night #01" required /></label>
+          <label>Matchart <input id="matchType" placeholder="z. B. Tag Team Match" required /></label>
+          <label>Seite A <input id="sideA" placeholder="Name oder Team" required /></label>
+          <label>Seite B <input id="sideB" placeholder="Name oder Team" required /></label>
+          <label>Titel-Match
+            <select id="titleMatch">
+              <option value="">Kein Titel</option>
+              <option>Men’s World</option>
+              <option>Men’s Midcard</option>
+              <option>Men’s Tag</option>
+              <option>Women’s World</option>
+              <option>Women’s Tag</option>
+            </select>
+          </label>
+          <button class="button" type="submit">Vorschau generieren</button>
+        </form>
+        <div id="preview" class="preview"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
